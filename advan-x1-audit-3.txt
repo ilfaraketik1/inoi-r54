@@ -1,0 +1,449 @@
+##### AUDIT 3 - ADVAN X1 - Thu Dec 24 12:59:42 WIB 2026 #####
+
+=== 1. VERSI MALI KBASE (KERNEL) DAN USERSPACE ===
+-- dmesg (mali|kbase) --
+-- versi kernel --
+5.10.269-Aetherium4.5
+-- modul kernel mali/kbase (sysfs) --
+mali_kbase_mt6789
+Mali-G57 2 cores r0p1 0x9093
+-- fingerprint --
+INOI/INOI_A75_Elegance/INOI_A75_Elegance:14/UP1A.231005.007/50826:user/release-keys
+INOI/INOI_A75_Elegance/INOI_A75_Elegance:14/UP1A.231005.007/50826:user/release-keys
+-- strings blob userspace (rXpY / DDK / Mali-G) --
+## /vendor/lib64/egl/libGLES_meow.so -> /vendor/lib64/egl/libGLES_meow.so
+DDKHook fail!
+init() the DDK hook: %p
+## /vendor/lib64/egl/mt6789/libGLES_mali.so -> /vendor/lib64/egl/mt6789/libGLES_mali.so
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/texture/mali_gles_texture_generate_mipmap.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/fb/backend/mali_gles_fb_helpers_nx.cpp
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/sg/backend/mali_gles1_sg_state_rasterizer_nx.cpp
+1.4 Valhall-"r32p1-01eac0"
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/fb/mali_gles_fb_helpers.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/program/mali_gles2_program_master.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/rb/mali_gles_rb_slave.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/sg/mali_gles1_sg_state_rasterizer.c
+tSIx.r1p1
+tVAx.r0p0
+## /vendor/lib64/egl/libGLES_mali.so -> /vendor/lib64/egl/mt6789/libGLES_mali.so
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/texture/mali_gles_texture_generate_mipmap.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/fb/backend/mali_gles_fb_helpers_nx.cpp
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/sg/backend/mali_gles1_sg_state_rasterizer_nx.cpp
+1.4 Valhall-"r32p1-01eac0"
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/fb/mali_gles_fb_helpers.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/program/mali_gles2_program_master.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/rb/mali_gles_rb_slave.c
+vendor/mediatek/proprietary/hardware/gpu_mali/mali_valhall/r32p1-00bet0/product/gles/src/sg/mali_gles1_sg_state_rasterizer.c
+tSIx.r1p1
+tVAx.r0p0
+## /vendor/lib64/hw/vulkan.mali.so -> /vendor/lib64/hw/mt6789/vulkan.mali.so
+
+=== 2. VENDOR .SO GRAFIS ASLI (daftar + konteks SELinux) ===
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  28904 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.allocator-V2-ndk.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  62540 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.allocator@2.0.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  62644 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.allocator@3.0.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  58440 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.allocator@4.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  71048 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.mapper@2.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  74784 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.mapper@2.1.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  79920 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.mapper@3.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  105720 2009-01-01 07:00 /vendor/lib/android.hardware.graphics.mapper@4.0.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  61304 2009-01-01 07:00 /vendor/lib/android.hidl.allocator@1.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  76 2009-01-01 07:00 /vendor/lib/egl/egl.cfg
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  11772 2009-01-01 07:00 /vendor/lib/hw/gralloc.default.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  52420 2009-01-01 07:00 /vendor/lib/libgralloctypes.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  5484 2009-01-01 07:00 /vendor/lib/libhardware.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  16316 2009-01-01 07:00 /vendor/lib/libhardware_legacy.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  44408 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.allocator-V2-ndk.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  94480 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.allocator@2.0.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  94480 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.allocator@3.0.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  86144 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.allocator@4.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  106960 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.mapper@2.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  107096 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.mapper@2.1.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  119520 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.mapper@3.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  157096 2009-01-01 07:00 /vendor/lib64/android.hardware.graphics.mapper@4.0.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  90368 2009-01-01 07:00 /vendor/lib64/android.hidl.allocator@1.0.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  1981760 2009-01-01 07:00 /vendor/lib64/egl/libGLES_meow.so
+lrw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  40 2009-01-01 07:00 /vendor/lib64/egl/libGLES_mali.so -> /vendor/lib64/egl/mt6789/libGLES_mali.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  38609864 2009-01-01 07:00 /vendor/lib64/egl/mt6789/libGLES_mali.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  23768 2009-01-01 07:00 /vendor/lib64/hw/gralloc.default.so
+lrw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  80 2009-01-01 07:00 /vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so -> /vendor/lib64/hw/mt6789/android.hardware.graphics.allocator@4.0-impl-mediatek.so
+lrw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  77 2009-01-01 07:00 /vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so -> /vendor/lib64/hw/mt6789/android.hardware.graphics.mapper@4.0-impl-mediatek.so
+lrw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  38 2009-01-01 07:00 /vendor/lib64/hw/vulkan.mali.so -> /vendor/lib64/hw/mt6789/vulkan.mali.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  66784 2009-01-01 07:00 /vendor/lib64/hw/mt6789/android.hardware.graphics.allocator@4.0-impl-mediatek.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  142552 2009-01-01 07:00 /vendor/lib64/hw/mt6789/android.hardware.graphics.mapper@4.0-impl-mediatek.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  10368 2009-01-01 07:00 /vendor/lib64/hw/mt6789/vulkan.mali.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  75088 2009-01-01 07:00 /vendor/lib64/hw/mt6789/gralloc.common.so
+lrw-r--r-- 1 root root u:object_r:vendor_file:s0  41 2009-01-01 07:00 /vendor/lib64/hw/gralloc.common.so -> /vendor/lib64/hw/mt6789/gralloc.common.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  66464 2009-01-01 07:00 /vendor/lib64/libged.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  27848 2009-01-01 07:00 /vendor/lib64/libgralloc_extra.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  10664 2009-01-01 07:00 /vendor/lib64/libgralloc_metadata.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  85168 2009-01-01 07:00 /vendor/lib64/libgralloctypes.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  19272 2009-01-01 07:00 /vendor/lib64/libgralloctypes_mtk.so
+-rw-r--r-- 1 root root u:object_r:same_process_hal_file:s0  10992 2009-01-01 07:00 /vendor/lib64/libhardware.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  31656 2009-01-01 07:00 /vendor/lib64/libhardware_legacy.so
+lrw-r--r-- 1 root root u:object_r:vendor_file:s0  46 2009-01-01 07:00 /vendor/lib64/libmtkcam_grallocutils.so -> /vendor/lib64/mt6789/libmtkcam_grallocutils.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  71784 2009-01-01 07:00 /vendor/lib64/mt6789/libmtkcam_grallocutils.so
+
+=== 3. EGL / VULKAN LOADING ===
+-- prop --
+mt6789
+mt6789
+meow
+mali
+[debug.hwui.skia_tracing_enabled]: [false]
+[debug.hwui.skia_use_perfetto_track_events]: [false]
+[debug.hwui.target_cpu_time_percent]: [30]
+[debug.hwui.use_hint_manager]: [true]
+[debug.sf.enable_egl_image_tracker]: [0]
+[persist.log.tag.HWUI]: [S]
+[ro.hardware.egl]: [meow]
+[ro.hardware.vulkan]: [mali]
+[ro.hwui.use_vulkan]: []
+[ro.opengles.version]: [196610]
+-- egl.cfg --
+## /vendor/lib/egl/egl.cfg
+# NOTICE: This is an autogenerated file, do not edit\n
+0 0 android
+0 1 mali
+-- isi folder egl (symlink libGLES_meow -> ?) --
+/vendor/lib/egl:
+total 16
+drwxr-xr-x 2 root shell u:object_r:same_process_hal_file:s0  4096 2009-01-01 07:00 .
+drwxr-xr-x 8 root shell u:object_r:vendor_file:s0            8192 2009-01-01 07:00 ..
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0    76 2009-01-01 07:00 egl.cfg
+
+/vendor/lib64/egl:
+total 3212
+drwxr-xr-x 3 root shell u:object_r:same_process_hal_file:s0     4096 2009-01-01 07:00 .
+drwxr-xr-x 1 root shell u:object_r:vendor_file:s0               4096 2026-12-21 19:11 ..
+lrw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0       40 2009-01-01 07:00 libGLES_mali.so -> /vendor/lib64/egl/mt6789/libGLES_mali.so
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0  1981760 2009-01-01 07:00 libGLES_meow.so
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0    18008 2009-01-01 07:00 libMEOW_data.so
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0   718656 2009-01-01 07:00 libMEOW_gift.so
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0    86864 2009-01-01 07:00 libMEOW_qt.so
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0   466728 2009-01-01 07:00 libMEOW_trace.so
+drwxr-xr-x 2 root shell u:object_r:same_process_hal_file:s0     4096 2009-01-01 07:00 mt6789
+
+/vendor/lib64/egl/mt6789:
+total 37716
+drwxr-xr-x 2 root shell u:object_r:same_process_hal_file:s0      4096 2009-01-01 07:00 .
+drwxr-xr-x 3 root shell u:object_r:same_process_hal_file:s0      4096 2009-01-01 07:00 ..
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0  38609864 2009-01-01 07:00 libGLES_mali.so
+readlink /vendor/lib64/egl/libGLES_meow.so -> /vendor/lib64/egl/libGLES_meow.so
+-- vulkan di /vendor/lib*/hw --
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0  11772 2009-01-01 07:00 gralloc.default.so
+lrw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0       77 2009-01-01 07:00 android.hardware.graphics.mapper@4.0-impl-mediatek.so -> /vendor/lib64/hw/mt6789/android.hardware.graphics.mapper@4.0-impl-mediatek.so
+lrw-r--r-- 1 root root  u:object_r:vendor_file:s0                 41 2009-01-01 07:00 gralloc.common.so -> /vendor/lib64/hw/mt6789/gralloc.common.so
+-rw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0    23768 2009-01-01 07:00 gralloc.default.so
+lrw-r--r-- 1 root root  u:object_r:same_process_hal_file:s0       38 2009-01-01 07:00 vulkan.mali.so -> /vendor/lib64/hw/mt6789/vulkan.mali.so
+-- driver yang dipakai SurfaceFlinger --
+Sync configuration: [using: EGL_ANDROID_native_fence_sync EGL_KHR_wait_sync]
+ ------------RE GLES (Ganesh)------------
+EGL implementation : 1.4 Android META-EGL
+EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE2086_metadata EGL_KHR_get_all_proc_addresses EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_frame_timestamps EGL_EXT_gl_colorspace_scrgb EGL_EXT_gl_colorspace_scrgb_linear EGL_EXT_gl_colorspace_display_p3_linear EGL_EXT_gl_colorspace_display_p3 EGL_EXT_gl_colorspace_display_p3_passthrough EGL_EXT_gl_colorspace_bt2020_hlg EGL_EXT_gl_colorspace_bt2020_linear EGL_EXT_gl_colorspace_bt2020_pq EGL_ANDROID_image_native_buffer EGL_ANDROID_native_fence_sync EGL_ANDROID_recordable EGL_EXT_create_context_robustness EGL_EXT_image_gl_colorspace EGL_EXT_pixel_format_float EGL_EXT_yuv_surface EGL_IMG_context_priority EGL_KHR_config_attribs EGL_KHR_create_context EGL_KHR_fence_sync EGL_KHR_gl_colorspace EGL_KHR_gl_renderbuffer_image EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_image EGL_KHR_image_base EGL_KHR_mutable_render_buffer EGL_KHR_no_config_context EGL_KHR_partial_update EGL_KHR_surfaceless_context EGL_KHR_wait_sync EGL_NV_context_priority_realtime 
+GLES: ARM, Mali-G57 MC2, OpenGL ES 3.2 v1.r32p1-01eac0.394145956bc7cd8e697b330aba11e3d3
+GL_EXT_debug_marker GL_ARM_rgba8 GL_ARM_mali_shader_binary GL_OES_depth24 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_texture_npot GL_OES_vertex_half_float GL_OES_required_internalformat GL_OES_vertex_array_object GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888 GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV GL_OES_fbo_render_mipmap GL_OES_element_index_uint GL_EXT_shadow_samplers GL_OES_texture_compression_astc GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_sliced_3d GL_EXT_texture_compression_astc_decode_mode GL_EXT_texture_compression_astc_decode_mode_rgb9e5 GL_KHR_debug GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query GL_EXT_blend_minmax GL_EXT_discard_framebuffer GL_OES_get_program_binary GL_OES_texture_3D GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture GL_EXT_multisampled_render_to_texture2 GL_OES_surfaceless_context GL_OES_texture_stencil8 GL_EXT_shader_pixel_local_storage GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_ARM_mali_program_binary GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_OES_texture_storage_multisample_2d_array GL_OES_shader_image_atomic GL_EXT_robustness GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed GL_EXT_texture_border_clamp GL_OES_texture_border_clamp GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array GL_OES_sample_variables GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks GL_OES_shader_io_blocks GL_EXT_tessellation_shader GL_OES_tessellation_shader GL_EXT_primitive_bounding_box GL_OES_primitive_bounding_box GL_EXT_geometry_shader GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image GL_EXT_shader_non_constant_global_initializers GL_EXT_color_buffer_half_float GL_EXT_unpack_subimage GL_EXT_color_buffer_float GL_EXT_float_blend GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2 GL_OVR_multiview_multisampled_render_to_texture GL_KHR_robustness GL_KHR_robust_buffer_access_behavior GL_EXT_draw_elements_base_vertex GL_OES_draw_elements_base_vertex GL_EXT_protected_textures GL_EXT_buffer_storage GL_EXT_external_buffer GL_EXT_EGL_image_array GL_EXT_texture_filter_anisotropic GL_OES_texture_float_linear GL_ARM_texture_unnormalized_coordinates GL_EXT_shader_framebuffer_fetch 
+    skia/gpu_resources/resource_4785: size[48.00 KB] type[Buffer Object] label[MakeGlBuffer] category[Scratch]
+vulkan_renderengine: false
+
+=== 4. PARTISI VENDOR, ROOT & MODUL ===
+-- mount vendor --
+/dev/block/dm-3 /vendor ext4 ro,seclabel,relatime 0 0
+Filesystem      1K-blocks   Used Available Use% Mounted on
+/dev/block/dm-3    697688 595264    102424  86% /vendor
+-- filesystem yang didukung kernel --
+	ext4
+nodev	overlay
+	f2fs
+	erofs
+-- root manager --
+/data/adb/ksu/bin/ksud
+ksud 3.4.2-412-g637c18ba (uapi: 7)
+/data/adb/ksu
+-- modul terpasang --
+total 39
+drwxr-xr-x 13 root root 3452 2026-12-23 20:09 .
+drwx------ 13 root root 3452 2026-12-24 07:24 ..
+drwxr-xr-x  3 root root 3452 2026-12-21 19:13 RAW
+drwxr-xr-x  3 root root 3452 2026-12-21 21:04 cts_enabler
+drwxr-xr-x  3 root root 3452 2026-12-22 18:55 fix_bug_rom_20261217_1546
+drwxr-xr-x  3 root root 3452 2026-12-21 19:13 fix_tampilan_rom_20261217_1626
+drwxr-xr-x  3 root root 3452 2026-12-21 19:13 inoi_a75_sxs_camera_port
+drwxr-xr-x  5 root root 3452 2026-12-23 20:09 mountify
+drwxr-xr-x  4 root root 3452 2026-12-24 08:27 playintegrityfix
+drwxr-xr-x  4 root root 3452 2026-12-22 17:49 teesim
+drwxr-xr-x  2 root root 3452 2026-12-21 19:13 zram_fullram
+drwxr-xr-x  6 root root 3452 2026-12-21 19:29 zygisk_lsposed
+drwxr-xr-x  5 root root 3452 2026-12-21 19:13 zygisksu
+-- slot, bootloader & partisi (untuk rollback/recovery) --
+_a
+green
+locked
+1
+boot_a
+boot_b
+boot_para
+init_boot_a
+init_boot_b
+super
+vbmeta_a
+vbmeta_b
+vbmeta_system_a
+vbmeta_system_b
+vbmeta_vendor_a
+vbmeta_vendor_b
+vendor_boot_a
+vendor_boot_b
+
+=== 5. SELINUX DETAIL (bandingkan dengan stock r38) ===
+-- mode & versi policy --
+Enforcing
+1
+33-- file policy vendor + hash (bandingkan dengan stock) --
+total 3724
+drwxr-xr-x  2 root shell u:object_r:vendor_configs_file:s0              4096 2009-01-01 07:00 .
+drwxr-xr-x 17 root shell u:object_r:vendor_configs_file:s0              4096 2009-01-01 07:00 ..
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0                 7 2009-01-01 07:00 genfs_labels_version.txt
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0            423473 2009-01-01 07:00 plat_pub_versioned.cil
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0                 7 2009-01-01 07:00 plat_sepolicy_vers.txt
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0           1354498 2009-01-01 07:00 precompiled_sepolicy
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0                65 2009-01-01 07:00 precompiled_sepolicy.plat_sepolicy_and_mapping.sha256
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0                65 2009-01-01 07:00 precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0                65 2009-01-01 07:00 precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0                 0 2009-01-01 07:00 selinux_denial_metadata
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0            108567 2009-01-01 07:00 vendor_file_contexts
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0              6316 2009-01-01 07:00 vendor_hwservice_contexts
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0               924 2009-01-01 07:00 vendor_keystore2_key_contexts
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0              2549 2009-01-01 07:00 vendor_mac_permissions.xml
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0             42282 2009-01-01 07:00 vendor_property_contexts
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0               472 2009-01-01 07:00 vendor_seapp_contexts
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0           1806502 2009-01-01 07:00 vendor_sepolicy.cil
+-rw-r--r--  1 root root  u:object_r:vendor_service_contexts_file:s0     7193 2009-01-01 07:00 vendor_service_contexts
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0               922 2009-01-01 07:00 vendor_tee_service_contexts
+-rw-r--r--  1 root root  u:object_r:vendor_configs_file:s0              1570 2009-01-01 07:00 vndservice_contexts
+ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d  /vendor/etc/selinux/genfs_labels_version.txt
+34bd94cc30f19b63b444b9c74fc1bdccd12589edea3d556d5c7b0aa93263f889  /vendor/etc/selinux/plat_pub_versioned.cil
+ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d  /vendor/etc/selinux/plat_sepolicy_vers.txt
+de0264be3072c53c2d49e872398f34887811dad81ea0319b3b818e949da6c179  /vendor/etc/selinux/precompiled_sepolicy
+15c19d11dfa1536be66f1d809a7e66a8b77e7bc340e8e93f49bed4961b387235  /vendor/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256
+c94f4b432da8b59c46dc555a91b033ff28fca1e2b5a1ecdadf56fd59f96e2c1e  /vendor/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+ed6652f30aa3213b75b7c71d42fccd1474836f7c9bbe85a3e02a5da8feccd3c3  /vendor/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /vendor/etc/selinux/selinux_denial_metadata
+55616589a6144289eefeccda306f617e89e6619ff41f18987423d86b7ef76dbb  /vendor/etc/selinux/vendor_file_contexts
+83d9181d02541b47a6719fdcd4ad35e9e818dfd3a9e9ab6e2418d6049864f2f8  /vendor/etc/selinux/vendor_hwservice_contexts
+1bae909d30a55434050eb4bc43facccd79e2b95ba010cfad5c5c67d65ce2df75  /vendor/etc/selinux/vendor_keystore2_key_contexts
+94cc111b69bcd66871cb20d5405a4ada011d01e829a91c2b000e6eb580cea7cc  /vendor/etc/selinux/vendor_mac_permissions.xml
+98cac729c35c1df433eb8d35c33308775c77f557bef5c4d2acb15bb0f8be6e9b  /vendor/etc/selinux/vendor_property_contexts
+c810c92799da4fdec500cdfbe81d4e69038ee9d9176ca77068b324d6a32e010b  /vendor/etc/selinux/vendor_seapp_contexts
+385f2f97085eaa9a1435bac7936c687d00d3ed8ab6f3fbe23131f8537e083bd6  /vendor/etc/selinux/vendor_sepolicy.cil
+3912e9213f3d2a432d5dc7b1e97ef95ccec6e7475a582006bae34c45e845c9c1  /vendor/etc/selinux/vendor_service_contexts
+74c9106e47c96a6ec7df9b0ae4c66da696874023bd9e264ee62085402010d21c  /vendor/etc/selinux/vendor_tee_service_contexts
+dd8564cea47e141c2ea8f17b80713debd15a8a479380881fdfffb8785027ff79  /vendor/etc/selinux/vndservice_contexts
+-- node device GPU --
+crw-rw-rw- 1 system graphics u:object_r:gpu_device:s0  10, 104 2026-12-24 08:26 /dev/mali0
+total 0
+cr--r--r-- 1 system system u:object_r:dmabuf_system_secure_heap_device:s0  248,  11 2026-12-24 08:26 mtk_2d_fr_region
+cr--r--r-- 1 system system u:object_r:dmabuf_system_secure_heap_device:s0  248,  12 2026-12-24 08:26 mtk_2d_fr_region-aligned
+cr--r--r-- 1 system system u:object_r:dmabuf_system_heap_device:s0         248,   1 2026-12-24 08:26 mtk_mm
+cr--r--r-- 1 system system u:object_r:dmabuf_system_heap_device:s0         248,   3 2026-12-24 08:26 mtk_mm-uncached
+cr--r--r-- 1 system system u:object_r:dmabuf_system_secure_heap_device:s0  248,   5 2026-12-24 08:26 mtk_prot_page-uncached
+cr--r--r-- 1 system system u:object_r:dmabuf_system_secure_heap_device:s0  248,   9 2026-12-24 08:26 mtk_prot_region
+cr--r--r-- 1 system system u:object_r:dmabuf_system_secure_heap_device:s0  248,  10 2026-12-24 08:26 mtk_prot_region-aligned
+cr--r--r-- 1 system system u:object_r:dmabuf_system_secure_heap_device:s0  248,   4 2026-12-24 08:26 mtk_svp_page-uncached
+cr--r--r-- 1 system system u:object_r:dmabuf_system_secure_heap_device:s0  248,   7 2026-12-24 08:26 mtk_svp_region
+-- aturan label path grafis (file_contexts) --
+## /vendor/etc/selinux/vendor_file_contexts
+/(vendor|system/vendor)/bin/hw/rild                                           u:object_r:rild_exec:s0
+/(vendor|system/vendor)/bin/hw/hostapd                                        u:object_r:hal_wifi_hostapd_default_exec:s0
+/(vendor|system/vendor)/bin/hw/rilproxy                                                     u:object_r:rild_exec:s0
+/(vendor|system/vendor)/lib(64)?/libz\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libc\+\+\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libft2\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libion\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libpng\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libbase\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libblas\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/liblzma\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libutils\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/bin/hw/mtkfusionrild                                                u:object_r:rild_exec:s0
+/(vendor|system/vendor)/bin/hw/wpa_supplicant                                 u:object_r:hal_wifi_supplicant_default_exec:s0
+/(vendor|system/vendor)/lib(64)?/libbcinfo\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libcutils\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/bin/hw/vtservice_hidl                                     u:object_r:vtservice_hidl_exec:s0
+/(vendor|system/vendor)/bin/hw/vtservice_aidl                                     u:object_r:mtk_hal_videotelephony_exec:s0
+/(vendor|system/vendor)/lib(64)?/libjsoncpp\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/bin/hw/camerahalserver                                              u:object_r:mtk_hal_camera_exec:s0
+/(vendor|system/vendor)/lib(64)?/libhwbinder.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libRSCpuRef\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libRSDriver\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libhardware\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libhidlbase\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libdmabufheap\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libhidlmemory\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/bin/hw/merged_hal_service u:object_r:merged_hal_service_exec:s0
+/(vendor|system/vendor)/lib(64)?/libRS_internal\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libcompiler_rt\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libunwindstack\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libgralloctypes\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libprocessgroup\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/bin/hw/tetheroffloadservice u:object_r:hal_tetheroffload_default_exec:s0
+/(vendor|system/vendor)/bin/hw/wpa_supplicant_macsec                          u:object_r:wpa_supplicant_macsec_exec:s0
+/(vendor|system/vendor)/lib(64)?/libhidltransport.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/libutilscallstack\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib(64)?/hw/gralloc\.default\.so                              u:object_r:same_process_hal_file:s0
+/(odm)/bin/hw/android\.hardware\.lights-service\.mediatek                                   u:object_r:mtk_hal_light_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.uwb-service                 u:object_r:hal_uwb_default_exec:s0
+## /system/etc/selinux/plat_file_contexts
+/dev/device-mapper	u:object_r:dm_device:s0
+/system/bin/hw/android\.frameworks\.bufferhub@1\.0-service    u:object_r:fwk_bufferhub_exec:s0
+/system/bin/hw/android\.system\.suspend-service               u:object_r:system_suspend_exec:s0
+/(vendor|system/vendor)/lib(64)?/egl(/.*)?     u:object_r:same_process_hal_file:s0
+/(odm|vendor/odm)/lib(64)?/egl(/.*)?          u:object_r:same_process_hal_file:s0
+/(system_ext|system/system_ext)/bin/hw/android\.hidl\.allocator@1\.0-service u:object_r:hal_allocator_default_exec:s0
+/(system_ext|system/system_ext)/bin/hw/android\.hardware\.drm-service\.widevine\.system   u:object_r:hal_widevine_system_exec:s0
+-- HAL grafis di VINTF manifest --
+    <hal format="hidl">
+        <name>android.hardware.graphics.allocator</name>
+        <transport>hwbinder</transport>
+        <fqname>@4.0::IAllocator/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.graphics.composer</name>
+        <transport>hwbinder</transport>
+        <fqname>@2.3::IComposer/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.graphics.mapper</name>
+        <transport arch="32+64">passthrough</transport>
+        <fqname>@4.0::IMapper/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.radio</name>
+        <transport>hwbinder</transport>
+-- AVC denied terkait grafis (dmesg) --
+-- AVC denied terkait grafis (logcat) --
+
+=== 6. DEPENDENSI DAN HASH BLOB MALI ===
+## /vendor/lib64/egl/libGLES_meow.so -> /vendor/lib64/egl/libGLES_meow.so
+8dbab5aac788d1d596a95435bf1d038688cb4a3013e5ad57cd9521c3dd48ac9e  /vendor/lib64/egl/libGLES_meow.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnativewindow.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [libGLES_meow.so]
+## /vendor/lib64/egl/mt6789/libGLES_mali.so -> /vendor/lib64/egl/mt6789/libGLES_mali.so
+5e6b1d18a5908fcf689695113d834c07dcdfc643914a59fd0a741d74e4ef9cf2  /vendor/lib64/egl/mt6789/libGLES_mali.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libnativewindow.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdmabufheap.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libion.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libged.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgpu_aux.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgpud.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloc_extra.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libladder.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloc_metadata.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloctypes_mtk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [arm.graphics-V1-ndk_platform.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.graphics.mapper@4.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloctypes.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhardware.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [libGLES_mali.so]
+## /vendor/lib64/egl/libGLES_mali.so -> /vendor/lib64/egl/mt6789/libGLES_mali.so
+5e6b1d18a5908fcf689695113d834c07dcdfc643914a59fd0a741d74e4ef9cf2  /vendor/lib64/egl/mt6789/libGLES_mali.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libnativewindow.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdmabufheap.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libion.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libged.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgpu_aux.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgpud.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloc_extra.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libladder.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloc_metadata.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloctypes_mtk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [arm.graphics-V1-ndk_platform.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.graphics.mapper@4.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgralloctypes.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhardware.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [libGLES_mali.so]
+## /vendor/lib64/hw/vulkan.mali.so -> /vendor/lib64/hw/mt6789/vulkan.mali.so
+2ae46e5c85ff73ab3441b1acbd12e60d50247b0be56a19a825e2fae66050c5b0  /vendor/lib64/hw/mt6789/vulkan.mali.so
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../egl]
+ 0x0000000000000001 (NEEDED)             Shared library: [libGLES_mali.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [vulkan.mali.so]
+
+=== 7. SALIN LIBRARY DAN FILE SELINUX ===
+salin: /vendor/lib/android.hardware.graphics.allocator-V2-ndk.so
+salin: /vendor/lib/android.hardware.graphics.allocator@2.0.so
+salin: /vendor/lib/android.hardware.graphics.allocator@3.0.so
+salin: /vendor/lib/android.hardware.graphics.allocator@4.0.so
+salin: /vendor/lib/android.hardware.graphics.mapper@2.0.so
+salin: /vendor/lib/android.hardware.graphics.mapper@2.1.so
+salin: /vendor/lib/android.hardware.graphics.mapper@3.0.so
+salin: /vendor/lib/android.hardware.graphics.mapper@4.0.so
+salin: /vendor/lib/android.hidl.allocator@1.0.so
+salin: /vendor/lib/egl/egl.cfg
+salin: /vendor/lib/hw/gralloc.default.so
+salin: /vendor/lib/libgralloctypes.so
+salin: /vendor/lib/libhardware.so
+salin: /vendor/lib/libhardware_legacy.so
+salin: /vendor/lib64/android.hardware.graphics.allocator-V2-ndk.so
+salin: /vendor/lib64/android.hardware.graphics.allocator@2.0.so
+salin: /vendor/lib64/android.hardware.graphics.allocator@3.0.so
+salin: /vendor/lib64/android.hardware.graphics.allocator@4.0.so
+salin: /vendor/lib64/android.hardware.graphics.mapper@2.0.so
+salin: /vendor/lib64/android.hardware.graphics.mapper@2.1.so
+salin: /vendor/lib64/android.hardware.graphics.mapper@3.0.so
+salin: /vendor/lib64/android.hardware.graphics.mapper@4.0.so
+salin: /vendor/lib64/android.hidl.allocator@1.0.so
+salin: /vendor/lib64/egl/libGLES_meow.so
+salin: /vendor/lib64/egl/libGLES_mali.so
+salin: /vendor/lib64/egl/mt6789/libGLES_mali.so
+salin: /vendor/lib64/hw/gralloc.default.so
+salin: /vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
+salin: /vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
+salin: /vendor/lib64/hw/vulkan.mali.so
+salin: /vendor/lib64/hw/mt6789/android.hardware.graphics.allocator@4.0-impl-mediatek.so
+salin: /vendor/lib64/hw/mt6789/android.hardware.graphics.mapper@4.0-impl-mediatek.so
+salin: /vendor/lib64/hw/mt6789/vulkan.mali.so
+salin: /vendor/lib64/hw/mt6789/gralloc.common.so
+salin: /vendor/lib64/hw/gralloc.common.so
+salin: /vendor/lib64/libged.so
+salin: /vendor/lib64/libgralloc_extra.so
+salin: /vendor/lib64/libgralloc_metadata.so
+salin: /vendor/lib64/libgralloctypes.so
+salin: /vendor/lib64/libgralloctypes_mtk.so
+salin: /vendor/lib64/libhardware.so
+salin: /vendor/lib64/libhardware_legacy.so
+salin: /vendor/lib64/libmtkcam_grallocutils.so
+salin: /vendor/lib64/mt6789/libmtkcam_grallocutils.so
+80099	/sdcard/Download/advan-x1-vendor-libs
+salin: /vendor/etc/selinux -> /sdcard/Download/advan-x1-selinux
