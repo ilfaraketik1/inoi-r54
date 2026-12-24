@@ -1,0 +1,124 @@
+name: Publish INOI Payload Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag rilis GitHub (contoh r54p1-inoi-20261224)
+        required: true
+        default: "r54p1-inoi-latest"
+        type: string
+      title:
+        description: Judul rilis (opsional)
+        required: false
+        default: "INOI A75 Elegance Mali-G57 Payload r54p1"
+        type: string
+      run_id:
+        description: Run ID opsional dari build.yml (kosong = run sukses terbaru)
+        required: false
+        default: ""
+        type: string
+      prerelease:
+        description: Tandai sebagai pre-release
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve build.yml run and download artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          RUN_ID="$INPUT_RUN_ID"
+          if [[ -z "$RUN_ID" ]]; then
+            RUN_ID=$(gh run list \
+              --repo "$GITHUB_REPOSITORY" \
+              --workflow=build.yml \
+              --status=success \
+              --limit=1 \
+              --json databaseId \
+              --jq '.[0].databaseId // empty')
+          fi
+          if [[ -z "$RUN_ID" ]]; then
+            echo "Belum ada run sukses dari build.yml. Jalankan build.yml terlebih dahulu atau isi run_id." >&2
+            exit 1
+          fi
+          echo "Mengunduh artifact inoi-a75-payload-r54p1 dari run $RUN_ID..."
+          rm -rf dist-release
+          mkdir -p dist-release
+          gh run download "$RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "inoi-a75-payload-r54p1" \
+            --dir dist-release
+          echo "SOURCE_RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          ls -lh dist-release
+
+      - name: Verify packaged archive checksum
+        run: |
+          set -euo pipefail
+          (cd dist-release && sha256sum -c "inoi-a75-payload-r54p1-packaged.zip.sha256")
+          test -s dist-release/payload-metadata.json
+          test -s dist-release/file_contexts.add
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_TITLE: ${{ inputs.title || inputs.tag }}
+          IS_PRERELEASE: ${{ inputs.prerelease == true && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<EOF_NOTES
+          Payload grafis/vendor **INOI A75 Elegance** (\`MT6789\`, \`Mali-G57 2 cores r0p1 0x9093\`) — revisi **r54p1**.
+
+          - **Kernel**: \`5.10.269-Aetherium4.5\`
+          - **Baseline stok INOI**: \`r32p1-01eac0\`
+          - **ABI**: \`arm64-v8a\` (\`vendor/lib64/\`)
+          - **Sumber build run**: \`#${SOURCE_RUN_ID}\`
+          - **SELinux policy version**: \`202504\` (\`u:object_r:same_process_hal_file:s0\`)
+          - **Sumber SELinux**: \`advan-x1-selinux.zip\` (dump SELinux milik INOI A75 Elegance)
+          - **Deployment**: Gunakan overlay systemless KernelSU/Magisk (\`magisk\` mode) dengan \`post-fs-data.sh\` \`chcon\`.
+
+          ### Verifikasi checksum
+          \`\`\`sh
+          sha256sum -c inoi-a75-payload-r54p1-packaged.zip.sha256
+          \`\`\`
+          EOF_NOTES
+
+          FILES=(
+            "dist-release/inoi-a75-payload-r54p1-packaged.zip"
+            "dist-release/inoi-a75-payload-r54p1-packaged.zip.sha256"
+            "dist-release/inoi-a75-manifest-r54p1.txt"
+            "dist-release/inoi-a75-manifest-r54p1-delta.txt"
+            "dist-release/payload-metadata.json"
+            "dist-release/file_contexts.add"
+            "dist-release/egl-yuv-buckets.prop"
+          )
+
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber "${FILES[@]}"
+            gh release edit "$RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$RELEASE_TITLE" \
+              --notes-file release-notes.md \
+              --prerelease="$IS_PRERELEASE"
+          else
+            args=("$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --title "$RELEASE_TITLE" --notes-file release-notes.md)
+            if [[ "$IS_PRERELEASE" == true ]]; then
+              args+=(--prerelease)
+            fi
+            gh release create "${args[@]}"
+          fi
