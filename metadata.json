@@ -1,5 +1,5 @@
 {
   "name": "inoi-r54 Audit Inspector",
-  "description": "Interactive inspector for the Advan X1 / INOI A75 Elegance Mali GPU audit log and SELinux policy archive from ilfaraketik1/inoi-r54.",
+  "description": "Interactive audit inspector and Mali-G57 r54p1 payload packager for INOI A75 Elegance (MT6789) from ilfaraketik1/inoi-r54.",
   "requestFramePermissions": []
 }
